@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>planningforcompanies – Meeting- &amp; Abwesenheitskalender für Unternehmen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="planningforcompanies Startseite">
+      <img src="logo.png" alt="planningforcompanies Logo" width="40" height="40">
+      <span class="brand-name">planningforcompanies</span>
+    </a>
+
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Webshop</a></li>
+        <li><a href="about.html">About Us &amp; Marken</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <aside class="edu-notice" role="note" aria-label="Rechtlicher Hinweis">
+    <span class="edu-notice-icon" aria-hidden="true">!</span>
+    <p class="edu-notice-text">
+      Diese Webseite wurde für Bildungszwecke erstellt und beinhaltet erfundene Inhalte.
+    </p>
+  </aside>
+
+  <section class="section">
+    <div class="container hero-center">
+      <h1>Klarheit im Teamalltag. Ohne Chaos.</h1>
+      <p>
+        <strong>planningforcompanies</strong> vereint einen zentralen Meeting- und Raumkalender mit einer übersichtlichen Abwesenheitsverwaltung für kleine und mittlere Unternehmen. Termine, Meetingräume, Urlaube und Homeoffice-Tage – an einem ruhigen Ort gebündelt.
+      </p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="#kalender-vorschau" class="btn">Beide Kalender testen</a>
+        <a href="#shop-pakete" class="btn btn-outline">Tarife entdecken</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="kalender-vorschau" class="section section-blush" aria-labelledby="heading-kalender">
+    <div class="container">
+      <div class="hero-center" style="margin-bottom:3rem;">
+        <span class="eyebrow">Interaktive Live-Vorschau</span>
+        <h2 id="heading-kalender">Meeting- &amp; Abwesenheitskalender im Zusammenspiel</h2>
+        <p>
+          Planen Sie Team-Meetings inklusive Raumreservierung und behalten Sie gleichzeitig im Blick, wer im Urlaub oder im Homeoffice ist. Testen Sie beide Kalender direkt hier.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- LINKER BEREICH: NORMALER MEETING- & RAUMKALENDER -->
+        <div class="calendar-box">
+          <div class="calendar-header">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.2rem;">Termine &amp; Räume</span>
+              <h3 style="margin:0;">Meetingkalender</h3>
+            </div>
+            <span class="badge badge-present">KW 48 &middot; Wien</span>
+          </div>
+
+          <ul id="meeting-list" class="absence-list" style="margin-bottom:1.75rem;">
+            <li class="absence-item">
+              <div>
+                <strong>Wöchentliches Team-Sync</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">30.11.2026 &middot; 09:30 Uhr</span>
+              </div>
+              <span class="badge badge-present">Raum Donau</span>
+            </li>
+            <li class="absence-item">
+              <div>
+                <strong>Kundenpräsentation Q4</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">02.12.2026 &middot; 14:00 Uhr</span>
+              </div>
+              <span class="badge badge-present">Online-Call</span>
+            </li>
+            <li class="absence-item">
+              <div>
+                <strong>Projekt-Retrospektive</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">04.12.2026 &middot; 11:00 Uhr</span>
+              </div>
+              <span class="badge badge-present">Atelier Nord</span>
+            </li>
+          </ul>
+
+          <form onsubmit="addMeeting(event)" style="border-top:1px solid var(--border-soft); padding-top:1.25rem;">
+            <h4 style="font-family:Georgia, serif; font-weight:400; font-size:1.1rem; margin-top:0;">Neues Meeting planen</h4>
+            <div class="form-group">
+              <label for="meeting-title">Meeting-Titel (Pflichtfeld)</label>
+              <input type="text" id="meeting-title" placeholder="z. B. Design-Review" required />
+            </div>
+
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="form-group">
+                <label for="meeting-date">Datum (Pflichtfeld)</label>
+                <input type="date" id="meeting-date" required />
+              </div>
+              <div class="form-group">
+                <label for="meeting-time">Uhrzeit (Pflichtfeld)</label>
+                <input type="text" id="meeting-time" placeholder="z. B. 10:30 Uhr" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="meeting-room">Raum / Ort</label>
+              <select id="meeting-room">
+                <option value="Raum Donau">Raum Donau (EG)</option>
+                <option value="Atelier Nord">Atelier Nord (2. OG)</option>
+                <option value="Online-Call">Online-Call</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn">Meeting eintragen</button>
+          </form>
+          <div id="meeting-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <div class="calendar-box">
+          <div class="calendar-header">
+            <div>
+              <span class="eyebrow" style="margin-bottom:0.2rem;">Team-Verfügbarkeit</span>
+              <h3 style="margin:0;">Abwesenheitskalender</h3>
+            </div>
+            <span class="badge badge-absent">Status &middot; Team</span>
+          </div>
+
+          <ul id="absence-list" class="absence-list" style="margin-bottom:1.75rem;">
+            <li class="absence-item">
+              <div>
+                <strong>Anna Berger</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">30.11.2026 – 04.12.2026</span>
+              </div>
+              <span class="badge badge-absent">Urlaub</span>
+            </li>
+            <li class="absence-item">
+              <div>
+                <strong>Lukas Steiner</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">01.12.2026</span>
+              </div>
+              <span class="badge badge-present">Homeoffice</span>
+            </li>
+            <li class="absence-item">
+              <div>
+                <strong>Sophie Hofstätter</strong><br />
+                <span style="font-size:0.88rem; color:var(--text-muted);">02.12.2026 – 03.12.2026</span>
+              </div>
+              <span class="badge badge-absent">Fortbildung</span>
+            </li>
+          </ul>
+
+          <form onsubmit="addAbsence(event)" style="border-top:1px solid var(--border-soft); padding-top:1.25rem;">
+            <h4 style="font-family:Georgia, serif; font-weight:400; font-size:1.1rem; margin-top:0;">Neue Abwesenheit eintragen</h4>
+            <div class="form-group">
+              <label for="emp-name">Mitarbeiter*in (Pflichtfeld)</label>
+              <input type="text" id="emp-name" placeholder="z. B. Clara Novak" required />
+            </div>
+
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="form-group">
+                <label for="absence-type">Art der Abwesenheit</label>
+                <select id="absence-type">
+                  <option value="Urlaub">Urlaub</option>
+                  <option value="Homeoffice">Homeoffice</option>
+                  <option value="Fortbildung">Fortbildung</option>
+                  <option value="Zeitausgleich">Zeitausgleich</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="absence-date">Datum (Pflichtfeld)</label>
+                <input type="date" id="absence-date" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn">Abwesenheit speichern</button>
+          </form>
+          <div id="calendar-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop-pakete" class="section" aria-labelledby="heading-shop">
+    <div class="container">
+      <div class="hero-center" style="margin-bottom:3rem;">
+        <span class="eyebrow">Webshop nicht implementiert!</span>
+        <h2 id="heading-shop">Tarife für jedes Team</h2>
+        <p>Monatlich kündbar. Alle Pläne beinhalten EU-Hosting, regelmäßige Backups sowie den kombinierten Meeting- und Abwesenheitskalender.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="eyebrow">Für kleine Teams</span>
+          <h3>Essential</h3>
+          <p class="price">6,00 € <span style="font-size:0.9rem; font-family:sans-serif; color:var(--text-muted);">/ Nutzer / Monat</span></p>
+          <ul>
+            <li>Meeting- &amp; Teamkalender</li>
+            <li>Abwesenheits- &amp; Urlaubsplaner</li>
+          </ul>
+          <button type="button" class="btn" onclick="mockOrder('Essential (6,00 € / Monat)')">Auswählen</button>
+        </article>
+
+        <article class="card" style="background-color:var(--bg-blush);">
+          <span class="eyebrow">Beliebtester Tarif</span>
+          <h3>Studio &amp; Business</h3>
+          <p class="price">12,00 € <span style="font-size:0.9rem; font-family:sans-serif; color:var(--text-muted);">/ Nutzer / Monat</span></p>
+          <ul>
+            <li>Alle Funktionen aus Essential</li>
+            <li>Raum- &amp; Ressourcenbuchung</li>
+          </ul>
+          <button type="button" class="btn" onclick="mockOrder('Studio & Business (12,00 € / Monat)')">Auswählen</button>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">Für größere Strukturen</span>
+          <h3>Enterprise</h3>
+          <p class="price">22,00 € <span style="font-size:0.9rem; font-family:sans-serif; color:var(--text-muted);">/ Nutzer / Monat</span></p>
+          <ul>
+            <li>Alle Funktionen aus Business</li>
+            <li>Mehrere Standorte &amp; Abteilungen</li>
+            <li>Persönlicher Ansprechpartner</li>
+          </ul>
+          <button type="button" class="btn" onclick="mockOrder('Enterprise (22,00 € / Monat)')">Auswählen</button>
+        </article>
+      </div>
+      <div id="order-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+  <section class="section section-blush" aria-labelledby="heading-video">
+    <div class="container grid-2">
+      <div>
+        <span class="eyebrow">Einblick</span>
+        <h2 id="heading-video">Entwickelt für entspannte Arbeitsabläufe</h2>
+        <p>
+          Keine doppelten Raumreservierungen, keine unklaren Urlaubslisten. Mit <strong>planningforcompanies</strong> sieht Ihr gesamtes Team sofort, wann Räume frei sind und welche Kolleg*innen gerade erreichbar sind.
+        </p>
+        <a href="about.html" class="btn btn-outline">Mehr über uns &amp; unsere Marken</a>
+      </div>
+
+      <figure>
+        <video controls width="520"  aria-describedby="video-caption">
+          <source src="videooffice.mp4" type="video/mp4" />
+          Ihr Browser unterstützt das Video-Tag nicht.
+        </video>
+        <figcaption id="video-caption">
+          Arbeitsumfeld im Büro. | Urheber: Mikhail Nilov | Lizenz: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<aside class="cookie-banner" id="cookie-banner" aria-label="Cookie-Hinweis">
+  <div class="container cookie-inner">
+    <p style="margin:0; font-size:0.92rem;">
+      Mehr zu Cookie Informationen in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.
+    </p>
+    <button type="button" class="btn" style="padding:0.5rem 1.25rem;" onclick="document.getElementById('cookie-banner').hidden = true;">Verstanden</button>
+  </div>
+</aside>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="brand-name" style="margin-bottom:0.5rem;">planningforcompanies</p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+          Meeting- und Abwesenheitsplanung.<br />
+          Wien, Österreich.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem;">Navigation</h3>
+        <ul>
+          <li><a href="index.html">Webshop</a></li>
+          <li><a href="about.html">About Us &amp; Marken</a></li>
+
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem;">Rechtliches</h3>
+        <ul>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbestimmungen</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin:0; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border-soft); padding-top:1.25rem;">
+      &copy; 2026 planningforcompanies GmbH.
+    </p>
+  </div>
+</footer>
+</body>
+</html>
+

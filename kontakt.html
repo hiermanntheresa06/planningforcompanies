@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt – planningforcompanies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="planningforcompanies Startseite">
+      <img src="logo.png" alt="planningforcompanies Logo" width="40" height="40">
+      <span class="brand-name">planningforcompanies</span>
+    </a>
+
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="index.html" >Webshop</a></li>
+        <li><a href="about.html">About Us &amp; Marken</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <section class="section">
+    <div class="container">
+      <div class="hero-center" style="margin-bottom:3rem;">
+        <span class="eyebrow"></span>
+        <h1>Kontaktieren Sie uns</h1>
+        <p>
+          Haben Sie Fragen zu unserem Meeting- und Abwesenheitskalender oder zu unseren Tarifen? Wir freuen uns auf Ihre Nachricht.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Linke Karte: Direkte Kontaktdaten & Links -->
+        <div class="card" style="background-color:var(--bg-blush);">
+          <span class="eyebrow">Direkter Kontakt</span>
+          <h2>So erreichen Sie uns</h2>
+
+          <p>
+            <strong>planningforcompanies GmbH</strong><br />
+            Neubaugasse 42/3<br />
+            1070 Wien, Österreich
+          </p>
+
+          <ul style="list-style:none; padding:0; margin:1.25rem 0;">
+            <li style="margin-bottom:0.6rem;">
+              <strong>Telefon:</strong> <a href="tel:+4312345678">+43 1 234 56 78</a>
+            </li>
+            <li style="margin-bottom:0.6rem;">
+              <strong>Fax:</strong> +43 1 234 56 78-99
+            </li>
+            <li style="margin-bottom:0.6rem;">
+              <strong>E-Mail:</strong> <a href="mailto:office@planningforcompanies.at">office@planningforcompanies.at</a>
+            </li>
+          </ul>
+
+          <p style="background-color:var(--bg-card); padding:0.85rem 1rem; border-radius:10px; border:1px solid var(--border-soft); font-size:0.95rem;">
+            <strong>Telefonische Erreichbarkeit:</strong><br />
+            Sie erreichen uns telefonisch werktags (Montag bis Freitag) von <strong>08:00 bis 16:00 Uhr</strong>.
+          </p>
+
+          <p style="margin-top:1.5rem; font-size:0.95rem;">
+            Weitere Informationen zu unserem Unternehmen, unserem Team und unseren Marken finden Sie unter <a href="about.html"><strong>Über uns</strong></a> sowie in unserem <a href="impressum.html"><strong>Impressum</strong></a>.
+          </p>
+        </div>
+
+        <!-- Rechte Karte: Kontaktformular -->
+        <div class="card">
+          <span class="eyebrow">Nachricht senden</span>
+          <h2>Kontaktformular</h2>
+
+          <form onsubmit="handleContact(event)" aria-label="Kontaktformular">
+            <div class="form-group">
+              <label for="contact-name">Ihr Name (Pflichtfeld)</label>
+              <input type="text" id="contact-name" name="name" placeholder="z. B. Maria Huber" required autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Ihre E-Mail-Adresse (Pflichtfeld)</label>
+              <input type="email" id="contact-email" name="email" placeholder="name@unternehmen.at" required autocomplete="email" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Anliegen</label>
+              <select id="contact-subject" name="subject">
+                <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
+                <option value="Tarife & Lizenzen">Frage zu Tarifen &amp; Lizenzen</option>
+                <option value="Support">Technischer Support</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Ihre Nachricht (Pflichtfeld)</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Wie können wir Ihnen helfen?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Nachricht absenden</button>
+          </form>
+
+          <div id="contact-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="brand-name" style="margin-bottom:0.5rem;">planningforcompanies</p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:0;">
+          Meeting- und Abwesenheitsplanung.<br />
+          Wien, Österreich.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem;">Navigation</h3>
+        <ul>
+          <li><a href="index.html">Webshop</a></li>
+          <li><a href="about.html">About Us &amp; Marken</a></li>
+
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem;">Rechtliches</h3>
+        <ul>
+          <li><a href="barrierefreiheit.html">Barrierefreiheitserklärung</a></li>
+          <li><a href="datenschutz.html">Datenschutzerklärung</a></li>
+          <li><a href="lizenz.html">Lizenzbestimmungen</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin:0; font-size:0.85rem; color:var(--text-muted); border-top:1px solid var(--border-soft); padding-top:1.25rem;">
+      &copy; 2026 planningforcompanies GmbH.
+    </p>
+  </div>
+</footer>
+
+<script>
+  function handleContact(event) {
+    event.preventDefault();
+    const name = document.getElementById('contact-name').value;
+    const box = document.getElementById('contact-feedback');
+    box.hidden = false;
+    box.textContent = 'Vielen Dank, ' + name + '! Ihre Nachricht wurde erfolgreich übermittelt (Mock-Prozess).';
+    event.target.reset();
+  }
+</script>
+</body>
+</html>
