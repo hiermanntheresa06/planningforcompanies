@@ -10,6 +10,7 @@
   --badge-present: #e3e8df;
   --border-soft: #e2d5ce;
   --focus-ring: #ab5665;
+  --edu-color: #DBB3BC;
   --max-width: 1120px;
 }
 
@@ -425,7 +426,7 @@ footer a:hover {
   flex-shrink: 0;
   width: 22px;
   height: 22px;
-  background-color: var(--focus-ring);
+  background-color: var(--edu-color);
   color: var(--text-main);
   font-weight: 700;
   border-radius: 50%;
